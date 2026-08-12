@@ -1,0 +1,15 @@
+{
+  "name": "gabtec-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "scrape": "node scraper.js",
+    "scrape:headful": "HEADLESS=false node scraper.js",
+    "detalle": "node scraper_detalle.js",
+    "detalle:headful": "HEADLESS=false node scraper_detalle.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "^1.60.0"
+  }
+}
