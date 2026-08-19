@@ -91,9 +91,11 @@ function parseCard(nombre, infoText, idFromHref, imagen) {
   const aplicLine = lines.find(l => l.includes(' / ')) || '';
   const parts = aplicLine.split('/').map(s => s.trim());
   const marca    = parts[0] || '';
-  const modelo   = (parts[1] || '').replace(/--/, '').trim();
-  const anio     = parts[2] || '';
-  const posicion = parts.slice(3).join('/').trim();
+  const modelo   = parts.length >= 4
+    ? parts.slice(1, -2).join(' / ').replace(/--/, '').trim()
+    : (parts[1] || '').replace(/--/, '').trim();
+  const anio     = parts.length >= 4 ? parts[parts.length - 2] : (parts[2] || '');
+  const posicion = parts.length >= 4 ? parts[parts.length - 1] : '';
 
   const especificacion = get('Especificación');
   const precioRaw      = get('Precio');
